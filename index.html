@@ -531,6 +531,14 @@
   }
   @media(max-width:390px){.reel{min-height:820px}.rs-copy{padding-left:16px;padding-right:16px}.rs .rs-body{font-size:10.8px}}
 
+
+  /* Finale: hold on the personal portrait while the soundtrack gently resolves. */
+  .rs-final .rs-visual{background:linear-gradient(145deg,#111b2b,#263b58)}
+  .rs-final .rs-visual img{object-fit:contain;object-position:center;background:#e9ebef;padding:4px;filter:saturate(.92) contrast(1.03) brightness(.9)}
+  .rs-final.on .rs-visual img{transform:scale(1.005);filter:saturate(1) contrast(1.04) brightness(.96)}
+  .rs-final .rs-copy:after{opacity:.9;animation:finalRule 2.8s ease-out both}
+  @keyframes finalRule{from{transform:scaleX(.08);transform-origin:left;opacity:.2}to{transform:scaleX(1);transform-origin:left;opacity:.9}}
+
 </style>
 <script data-goatcounter="https://canp.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
@@ -738,7 +746,7 @@
               <p class="rs-body"><span data-l="tr">Nurol Teknoloji’de Proje Çalışanı olarak sert zırh sistemleri üzerine araştırma çalışmalarında görev aldım. Malzeme ve katman mimarilerini incelemek, teknik bilgiyi karşılaştırmalı biçimde değerlendirmek ve araştırma başlıklarını sistematik olarak ele almak bu deneyimin temel parçalarıydı. Bu görev, üretim hattı ve proses odaklı bakış açımı malzeme performansı ve ürün mimarisi konularıyla genişletti. Nurol’daki görevim Kasım 2026’da tamamlandı.</span><span data-l="en">At Nurol Teknoloji, I worked as a Project Employee on research related to hard armour systems. Reviewing materials and layer architectures, comparing technical information and approaching research topics systematically were central parts of this experience. The role broadened my process- and production-focused perspective towards material performance and product architecture. My position at Nurol concluded in November 2026.</span></p>
               <div class="sub"><span data-l="tr">PROJE ÇALIŞANI · SERT ZIRH SİSTEMLERİ · MALZEME ARAŞTIRMASI</span><span data-l="en">PROJECT EMPLOYEE · HARD ARMOUR SYSTEMS · MATERIALS RESEARCH</span></div>
             </div>
-            <div class="rs-visual"><img src="https://images.pexels.com/photos/30779842/pexels-photo-30779842.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Malzeme araştırması için temsili laboratuvar görseli" loading="lazy"><div class="rs-visual-caption"><span data-l="tr">MALZEME ARAŞTIRMASI · TEMSİLİ GÖRSEL</span><span data-l="en">MATERIALS RESEARCH · REPRESENTATIVE IMAGE</span></div></div>
+            <div class="rs-visual"><img data-project-source="p01:2" alt="PET tesisi tasarım projesindeki SketchUp 3D ekipman modeli" loading="lazy"><div class="rs-visual-caption"><span data-l="tr">3D EKİPMAN MODELİ · KİŞİSEL PROJE ÇIKTISI</span><span data-l="en">3D EQUIPMENT MODEL · ORIGINAL PROJECT WORK</span></div></div>
           </div>
           <div class="rs" id="rs7">
             <div class="rs-copy">
@@ -792,7 +800,7 @@
         </div>
       </div>
       <p class="reel-credit"><span data-l="tr">Müzik:</span><span data-l="en">Music:</span> <a href="https://www.scottbuckley.com.au/library/the-climb/" target="_blank" rel="noopener noreferrer">“The Climb” by Scott Buckley</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
-      <p class="reel-photo-note"><span data-l="tr">Portre, Hacettepe mezuniyeti ve MKE fotoğrafı kişisel fotoğraflarımdır. Teknik çizimler ve proje görselleri kendi çalışma çıktılarımdan alınmıştır. Yalnızca Nurol bölümündeki laboratuvar karesi temsili stok görseldir.</span><span data-l="en">The portrait, Hacettepe graduation and MKE images are personal photographs. Technical drawings and project visuals are taken from my own work. Only the laboratory image in the Nurol section is representative stock imagery.</span></p>
+      <p class="reel-photo-note"><span data-l="tr">Portre, Hacettepe mezuniyeti ve MKE fotoğrafı kişisel fotoğraflarımdır. Filmde kullanılan teknik çizimler ve 3D modeller kendi proje çıktılarımdan alınmıştır.</span><span data-l="en">The portrait, Hacettepe graduation and MKE images are personal photographs. Technical drawings and 3D models in the film are taken from my own project work.</span></p>
     </div>
   </section>
 </div>
@@ -1946,7 +1954,7 @@
       if(n2) n2.classList.toggle('on', s===idx);
     }
     var u=(el-acc)/REEL_SCENES[idx];
-    if(idx===REEL_SCENES.length-1&&u>=.18)fadeAudioOut(5200);
+    if(idx===REEL_SCENES.length-1&&u>=.12)fadeAudioOut(6000);
     drawScene(idx,u,el);
     document.getElementById('reelProg').style.width=(el/REEL_TOTAL*100)+'%';
     document.getElementById('reelTime').textContent=fmtT(el)+' / '+fmtT(REEL_TOTAL);
