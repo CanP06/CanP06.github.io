@@ -1,12 +1,12 @@
 # Career site showreel music
 
-The personal showreel uses **Night Melody** by **Luden**.
+**Track:** “The Climb” by Scott Buckley  
+**Style:** slow-building, inspirational hybrid orchestral  
+**Official track page:** https://www.scottbuckley.com.au/library/the-climb/  
+**Official MP3:** https://www.scottbuckley.com.au/library/wp-content/uploads/2021/02/sb_theclimb.mp3  
+**License:** Creative Commons Attribution 4.0 International (CC BY 4.0).
 
-- Genre / mood: Electronic, techno, cinematic, energetic
-- Tempo: 117 BPM
-- Length: 3:39
-- Stream: https://feeds.soundcloud.com/stream/1459173025-unminus-night-melody.mp3
-- Track page: https://www.unminus.com/tracks/night-melody
-- License: Unminus License — free for commercial use; attribution not required.
+The composer explicitly states the track is free for any project, including commercial projects, as long as the composer is credited.
 
-The track page lists the recording as free for commercial use and says attribution is not required. The website plays it only after the visitor starts the showreel, to comply with browser audio autoplay restrictions.
+Visible attribution on the portfolio page:
+“The Climb” by Scott Buckley — released under CC-BY 4.0. www.scottbuckley.com.au
