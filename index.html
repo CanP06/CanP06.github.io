@@ -1593,18 +1593,18 @@
       // Curiosity: biodiversity and observation, not generic chemical iconography.
       var p1=reveal(0,.8);
       butterfly(W*.39,H*.45,R*.26,0);
-      leaf(W*.19,H*.69,R*.48,-.15);leaf(W*.27,H*.79,R*.40,.16);
-      leaf(W*.55,H*.72,R*.40,.62);
+      leaf(W*.19,H*.68,.78,-.15);leaf(W*.27,H*.77,.66,.16);
+      leaf(W*.55,H*.70,.70,.62);
       g.save();g.globalAlpha=p1;g.strokeStyle="#dce5ff";g.lineWidth=3;
       g.beginPath();g.arc(W*.72,H*.42,R*.105,0,Math.PI*2);g.stroke();
       line(W*.79,H*.50,W*.88,H*.62,"#dce5ff",5);
       g.beginPath();g.arc(W*.72,H*.42,R*.072,0,Math.PI*2);g.strokeStyle="rgba(112,135,255,.5)";g.lineWidth=1;g.stroke();
       g.restore();
-      label("OBSERVE  /  EXPLORE",W*.72,H*.72,Math.max(9,R*.021),"rgba(210,221,255,.65)","center");
+      label("OBSERVE  /  EXPLORE",W*.72,H*.18,Math.max(9,R*.021),"rgba(210,221,255,.65)","center");
     }
     else if(m===2){
       // Hacettepe education: university facade, columns and a graduation cap.
-      var p2=reveal(0,.85),base=H*.72,bw=W*.49,bh=H*.28,bx=W*.17;
+      var p2=reveal(0,.85),base=H*.64,bw=W*.49,bh=H*.28,bx=W*.17;
       g.save();g.globalAlpha=p2;g.strokeStyle="#dce5ff";g.lineWidth=2;
       g.beginPath();g.moveTo(bx-16,base-bh);g.lineTo(bx+bw/2,base-bh-42*p2);g.lineTo(bx+bw+16,base-bh);g.closePath();g.stroke();
       line(bx-22,base-bh,bx+bw+22,base-bh,"#dce5ff",3);
@@ -1617,7 +1617,7 @@
       g.beginPath();g.moveTo(tx-R*.075,ty+R*.035);g.lineTo(tx-R*.075,ty+R*.13);g.quadraticCurveTo(tx,ty+R*.19,tx+R*.075,ty+R*.13);g.lineTo(tx+R*.075,ty+R*.035);g.stroke();
       line(tx+R*.14,ty,tx+R*.17,ty+R*.14,"#e9d19b",1.8);dot(tx+R*.17,ty+R*.14,3,"#e9d19b");
       g.restore();
-      label("HACETTEPE UNIVERSITY",W*.5,H*.84,Math.max(9,R*.021),"rgba(210,221,255,.66)","center");
+      label("HACETTEPE UNIVERSITY",W*.5,H*.16,Math.max(9,R*.021),"rgba(210,221,255,.66)","center");
     }
     else if(m===3){
       // ASELSAN: a coating line, process baths and an in-line quality inspection gauge.
@@ -1661,9 +1661,9 @@
       line(W*.70,H*.32,W*.70,H*.25,"#cbd8ff",2);gauge(W*.70,H*.235,R*.045,.53);
       line(W*.63,H*.62,W*.77,H*.62,"rgba(150,179,255,.58)",1.5);
       // Safety shield and check on the far right.
-      shield(W*.88,H*.44,R*.17);
-      label("PROCESS SAFETY",W*.50,H*.82,Math.max(9,R*.021),"rgba(210,221,255,.72)","center");
-      label("FMEA  /  INTERLOCKS  /  COMMISSIONING",W*.50,H*.88,Math.max(8,R*.017),"rgba(169,190,229,.58)","center");
+      shield(W*.88,H*.42,.78);
+      label("PROCESS SAFETY",W*.50,H*.15,Math.max(9,R*.021),"rgba(210,221,255,.72)","center");
+      label("FMEA  /  INTERLOCKS  /  COMMISSIONING",W*.50,H*.21,Math.max(8,R*.017),"rgba(169,190,229,.58)","center");
       // Small emergency-stop station.
       box(W*.81,H*.66,W*.14,H*.10,"rgba(226,171,151,.62)","rgba(63,36,40,.45)",6);
       g.beginPath();g.arc(W*.88,H*.71,8,0,Math.PI*2);g.fillStyle="#e58a7e";g.fill();g.strokeStyle="#ffc8be";g.stroke();
@@ -1690,13 +1690,13 @@
       g.globalAlpha=1;g.restore();
       g.beginPath();g.arc(W*.77,H*.47,R*.16,0,Math.PI*2);g.strokeStyle="#bbcbff";g.lineWidth=2;g.stroke();
       line(sx+sw,H*.58,W*.64,H*.48,"rgba(180,201,255,.7)",1.2);
-      label("MATERIAL / ARCHITECTURE STUDY",W*.50,H*.82,Math.max(8,R*.018),"rgba(210,221,255,.67)","center");
+      label("MATERIAL / ARCHITECTURE STUDY",W*.50,H*.15,Math.max(8,R*.018),"rgba(210,221,255,.67)","center");
     }
     else if(m===6){
       // Personal interests: biodiversity fieldwork, specimen observation and digital tools.
       butterfly(W*.28,H*.45,R*.20,.4);
-      leaf(W*.13,H*.72,R*.42,-.2);leaf(W*.43,H*.75,R*.38,.35);
-      mushroom(W*.57,H*.63,R*.82);mushroom(W*.69,H*.68,R*.58);
+      leaf(W*.13,H*.70,.78,-.2);leaf(W*.43,H*.73,.72,.35);
+      mushroom(W*.57,H*.63,1.05);mushroom(W*.69,H*.68,.74);
       // A restrained research/code window, with legible lines rather than decorative glyphs.
       box(W*.73,H*.22,W*.20,H*.28,"rgba(184,202,255,.58)","rgba(13,22,36,.78)",9);
       box(W*.73,H*.22,W*.20,H*.055,"rgba(184,202,255,.34)","rgba(66,82,116,.22)",8);
@@ -1704,14 +1704,14 @@
         var yy2=H*.31+ln*H*.043;
         line(W*.755,yy2,W*(.86+(ln%2)*.04),yy2,ln===1?"rgba(149,194,177,.82)":"rgba(169,188,244,.76)",2.2);
       }
-      label("FIELD NOTES",W*.83,H*.54,Math.max(8,R*.018),"rgba(210,221,255,.66)","center");
+      label("FIELD NOTES",W*.83,H*.16,Math.max(8,R*.018),"rgba(210,221,255,.66)","center");
     }
     else{
       // Closing: process → safety → quality → improvement, shown as a real workflow.
       var nodes=[
         {x:W*.16,t:"PROCESS"},{x:W*.39,t:"SAFETY"},{x:W*.62,t:"QUALITY"},{x:W*.85,t:"IMPROVE"}
       ];
-      var ny=H*.49;
+      var ny=H*.36;
       line(nodes[0].x,ny,nodes[3].x,ny,"rgba(175,194,245,.42)",2);
       nodes.forEach(function(n,idx){
         var p=reveal(idx*.14,.55+idx*.10),r=R*.045;
@@ -1720,7 +1720,7 @@
         label(n.t,n.x,ny+R*.10,Math.max(8,R*.018),"rgba(213,224,255,.75)","center");
       });
       // Quality control trend chart beneath the workflow.
-      var cx0=W*.28,cy0=H*.76,cw=W*.45,ch=H*.17;
+      var cx0=W*.28,cy0=H*.65,cw=W*.45,ch=H*.13;
       line(cx0,cy0-ch,cx0,cy0,"rgba(183,199,238,.35)",1);
       line(cx0,cy0,cx0+cw,cy0,"rgba(183,199,238,.35)",1);
       line(cx0,cy0-ch*.66,cx0+cw,cy0-ch*.66,"rgba(140,190,165,.38)",1,[4,5]);
@@ -1731,7 +1731,7 @@
         if(ci===0)g.moveTo(xx,yy3);else g.lineTo(xx,yy3);
       }
       g.strokeStyle="#b9c9ff";g.lineWidth=2.2;g.stroke();
-      label("CONTINUOUS IMPROVEMENT",W*.505,H*.91,Math.max(8,R*.018),"rgba(207,220,255,.63)","center");
+      label("CONTINUOUS IMPROVEMENT",W*.505,H*.17,Math.max(8,R*.018),"rgba(207,220,255,.63)","center");
     }
 
     // Soft vignette keeps the technical drawings legible under the personal captions.
