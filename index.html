@@ -444,6 +444,49 @@
     .zoom-sticky{position:static;height:auto;padding:80px 0 60px;}
     .scroll-hint{display:none;}
   }
+
+  /* CV-led cinematic showreel — image and narrative occupy separate columns. */
+  .reel-wrap{max-width:1160px;margin:0 auto}
+  .reel{aspect-ratio:16/9;min-height:560px;max-height:720px;border:1px solid rgba(150,171,210,.22);background:#080d14;box-shadow:0 24px 80px rgba(7,12,22,.20)}
+  #reelfx{display:none!important}
+  .rs{display:grid;grid-template-columns:minmax(0,.98fr) minmax(0,1.02fr);grid-template-rows:1fr;align-items:stretch;justify-content:stretch;gap:0;padding:0;overflow:hidden;background:#0b111a}
+  .rs-copy{grid-column:1;grid-row:1;position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-width:0;padding:clamp(26px,4vw,58px);background:linear-gradient(135deg,#0d1420 0%,#101b2a 62%,#132131 100%);overflow:hidden}
+  .rs-copy:before{content:"";position:absolute;left:0;top:12%;bottom:12%;width:2px;background:linear-gradient(transparent,rgba(132,164,224,.72),transparent)}
+  .rs-visual{grid-column:2;grid-row:1;position:relative;z-index:0;min-width:0;min-height:0;overflow:hidden;background:#182332}
+  .rs-visual img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.09);filter:saturate(.80) contrast(1.04) brightness(.84);transition:transform 8s cubic-bezier(.2,.65,.2,1),filter 1.2s ease}
+  .rs.on .rs-visual img{transform:scale(1.005);filter:saturate(.92) contrast(1.05) brightness(.94)}
+  .rs-visual:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(10,16,25,.38),transparent 23%),linear-gradient(0deg,rgba(6,10,17,.58),transparent 34%)}
+  .rs-visual-caption{position:absolute;z-index:2;left:24px;right:20px;bottom:24px;font-family:'IBM Plex Mono',monospace;font-size:10px;line-height:1.5;letter-spacing:.16em;text-transform:uppercase;color:rgba(245,247,252,.78);text-shadow:0 2px 12px rgba(0,0,0,.45)}
+  .rs .tag{font-size:clamp(9px,1vw,11px);letter-spacing:.18em;color:#a8c1f0;margin-bottom:15px;gap:9px;flex-wrap:wrap}
+  .rs .tag:before{width:22px;background:#7fa4e7}
+  .rs h3{font-family:'Archivo',sans-serif;font-size:clamp(22px,2.55vw,37px);line-height:1.08;letter-spacing:-.025em;text-transform:none;font-weight:750;max-width:16em;color:#f4f6fb;text-shadow:none}
+  .rs h3 .em{color:#a9c4f3}
+  .rs .rs-body{max-width:42em;margin:17px 0 0;color:rgba(235,241,250,.79);font-size:clamp(12px,1.02vw,14px);line-height:1.62;font-weight:400;letter-spacing:0}
+  .rs .rs-body b{color:#fff;font-weight:650}
+  .rs .sub{margin-top:18px;font-size:clamp(8px,.78vw,10px);letter-spacing:.12em;line-height:1.65;color:rgba(180,199,229,.72);text-transform:uppercase}
+  .rs .tag,.rs h3,.rs .sub,.rs .rs-body{opacity:0;transform:translateY(13px);transition:opacity .55s ease,transform .55s ease}
+  .rs.on .tag{transition-delay:.08s}.rs.on h3{transition-delay:.16s}.rs.on .rs-body{transition-delay:.25s}.rs.on .sub{transition-delay:.34s}
+  .rs.on .tag,.rs.on h3,.rs.on .sub,.rs.on .rs-body{opacity:1;transform:none}
+  .reel-vig{display:none}
+  .wipe i{width:18%;opacity:0;background:linear-gradient(90deg,transparent,rgba(180,202,241,.35),rgba(244,247,252,.58),transparent)}
+  .reel-cover{background:linear-gradient(90deg,rgba(7,12,20,.45),rgba(7,12,20,.12))}
+  .reel-bar{background:linear-gradient(transparent,rgba(5,9,15,.93))}
+  .reel-credit{max-width:1160px;margin:13px auto 0;font-size:10px}
+  .reel-photo-note{max-width:1160px;margin:6px auto 0;color:var(--steel);font-family:'IBM Plex Mono',monospace;font-size:9.5px;line-height:1.6;letter-spacing:.04em}
+  @media(max-width:760px){
+    .reel-wrap{max-width:100%}.reel{aspect-ratio:auto;min-height:760px;max-height:none}
+    .rs{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(250px,36%) minmax(0,64%)}
+    .rs-visual{grid-column:1;grid-row:1;min-height:0}
+    .rs-copy{grid-column:1;grid-row:2;justify-content:flex-start;padding:22px 22px 62px}
+    .rs-copy:before{left:22px;right:22px;top:0;bottom:auto;width:auto;height:2px;background:linear-gradient(90deg,transparent,rgba(132,164,224,.72),transparent)}
+    .rs .tag{font-size:9px;margin-bottom:10px}.rs h3{font-size:clamp(22px,6.2vw,30px);line-height:1.09}
+    .rs .rs-body{font-size:12.5px;line-height:1.52;margin-top:12px}.rs .sub{font-size:8px;margin-top:12px}
+    .rs-visual-caption{left:17px;bottom:16px;font-size:8px}
+    .reel-bar{gap:8px;padding:9px}.reel-btn{padding:5px 7px;font-size:9px}.reel-time{font-size:9px}
+    .reel-credit,.reel-photo-note{padding-left:12px;padding-right:12px}
+  }
+  @media(max-width:390px){.reel{min-height:815px}.rs-copy{padding-left:17px;padding-right:17px}.rs .rs-body{font-size:12px}}
+
 </style>
 <script data-goatcounter="https://canp.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
@@ -584,50 +627,92 @@
     <div class="wrap">
       <div class="sec-head rv">
         <h2><span data-l="tr">Tanıtım</span><span data-l="en">Showreel</span></h2>
-        <span class="idx mono">REEL — 00:43</span>
+        <span class="idx mono">REEL — 01:15</span>
       </div>
       <div class="reel-wrap rv-scale">
         <div class="reel" id="reel">
           <canvas id="reelfx"></canvas>
 
           <div class="rs" id="rs0">
-            <div class="tag"><span data-l="tr">KİŞİSEL HİKÂYEM — 2026</span><span data-l="en">MY STORY — 2026</span></div>
-            <h3>BARAN CAN PALA</h3>
-            <div class="sub"><span data-l="tr">KİMYA MÜHENDİSİ · MERAKLI BİR ÜRETİCİ</span><span data-l="en">CHEMICAL ENGINEER · CURIOUS BUILDER</span></div>
+            <div class="rs-copy">
+              <div class="tag"><span data-l="tr">KİŞİSEL TANITIM · 2026</span><span data-l="en">PERSONAL INTRODUCTION · 2026</span></div>
+              <h3><span data-l="tr">Baran Can Pala<br><em>Kimya Mühendisi</em></span><span data-l="en">Baran Can Pala<br><em>Chemical Engineer</em></span></h3>
+              <p class="rs-body"><span data-l="tr">Hacettepe Üniversitesi Kimya Mühendisliği lisans eğitimimi 2026 yılında tamamladım. Mühendisliğe yaklaşımım; teorik bilgiyi, saha gözlemini ve veriyi bir araya getirerek üretim süreçlerini daha iyi anlamak üzerine kurulu. Özellikle proses tasarımı, yüzey işleme, proses güvenliği ve üretim verimliliği alanlarında kendimi geliştirmeye odaklanıyorum.</span><span data-l="en">I completed my B.Sc. in Chemical Engineering at Hacettepe University in 2026. My approach combines engineering fundamentals, practical observation and data to understand how production systems can work better. I am especially interested in process design, surface treatment, process safety and manufacturing efficiency.</span></p>
+              <div class="sub"><span data-l="tr">PROSES TASARIMI · ÜRETİM · GÜVENLİK · VERİ</span><span data-l="en">PROCESS DESIGN · MANUFACTURING · SAFETY · DATA</span></div>
+            </div>
+            <div class="rs-visual"><img src="https://images.pexels.com/photos/33813584/pexels-photo-33813584.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Industrial plant pipes and equipment" loading="eager"><div class="rs-visual-caption"><span data-l="tr">ENGINEERING IN PRACTICE</span><span data-l="en">undefined</span></div></div>
           </div>
           <div class="rs" id="rs1">
-            <div class="tag"><span data-l="tr">BENİ TANIYIN</span><span data-l="en">A LITTLE ABOUT ME</span></div>
-            <h3><span data-l="tr">Merak ederim.<br><span class="em">Araştırırım.</span><br>Öğrendiklerimi üretime dönüştürürüm.</span><span data-l="en">Curious by nature.<br><span class="em">Driven to explore.</span><br>I turn what I learn into something useful.</span></h3>
+            <div class="rs-copy">
+              <div class="tag"><span data-l="tr">EĞİTİM · 2021–2026</span><span data-l="en">EDUCATION · 2021–2026</span></div>
+              <h3><span data-l="tr">Hacettepe Üniversitesi<br><em>Kimya Mühendisliği</em></span><span data-l="en">Hacettepe University<br><em>Chemical Engineering</em></span></h3>
+              <p class="rs-body"><span data-l="tr">Lisans eğitimimde termodinamik, ısı–kütle–momentum transferi ve kimyasal reaksiyon mühendisliği gibi temel alanlarda çalıştım. Kütle ve enerji denklikleri, ekipman boyutlandırma, proses akış diyagramları ve laboratuvar uygulamaları; bir prosesi hem hesaplama hem de uygulama yönüyle değerlendirmeme temel oluşturdu.</span><span data-l="en">My undergraduate studies covered thermodynamics, heat, mass and momentum transfer, and chemical reaction engineering. Material and energy balances, equipment sizing, process flow diagrams and laboratory practice gave me a foundation for evaluating processes from both analytical and practical perspectives.</span></p>
+              <div class="sub"><span data-l="tr">GNO 3,26 / 4,00 · İNGİLİZCE EĞİTİM</span><span data-l="en">GPA 3.26 / 4.00 · ENGLISH-TAUGHT PROGRAMME</span></div>
+            </div>
+            <div class="rs-visual"><img src="https://images.pexels.com/photos/29229906/pexels-photo-29229906.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="University graduates outside campus building" loading="lazy"><div class="rs-visual-caption"><span data-l="tr">ÜNİVERSİTE YAŞAMINDAN TEMSİLİ GÖRSEL</span><span data-l="en">REPRESENTATIVE UNIVERSITY IMAGE</span></div></div>
           </div>
           <div class="rs" id="rs2">
-            <div class="tag"><span data-l="tr">EĞİTİM · 2021—2026</span><span data-l="en">EDUCATION · 2021—2026</span></div>
-            <h3><span data-l="tr">Hacettepe Üniversitesi<br><span class="em">Kimya Mühendisliği</span></span><span data-l="en">Hacettepe University<br><span class="em">Chemical Engineering</span></span></h3>
-            <div class="sub"><span data-l="tr">İNGİLİZCE LİSANS · GNO 3.26 / 4.00</span><span data-l="en">B.SC. IN ENGLISH · GPA 3.26 / 4.00</span></div>
+            <div class="rs-copy">
+              <div class="tag"><span data-l="tr">MÜHENDİSLİK ALTYAPISI</span><span data-l="en">ENGINEERING FOUNDATION</span></div>
+              <h3><span data-l="tr">Bir prosesi<br><em>baştan sona düşünmek.</em></span><span data-l="en">Thinking about a process<br><em>from start to finish.</em></span></h3>
+              <p class="rs-body"><span data-l="tr">Proses tasarımı ve güvenliği kapsamında kütle–enerji dengeleri, ekipman seçimi ve boyutlandırma, PFD hazırlama, HAZOP ve risk analizi üzerine çalıştım. Polimer bilimi ve yüzey işleme teknolojileri de malzeme seçimi ile üretim performansı arasındaki ilişkiyi değerlendirmemi sağladı. Birim işlemler ve kimyasal analiz laboratuvarlarında uygulamalı deneyim kazandım.</span><span data-l="en">My process design and safety background includes mass and energy balances, equipment selection and sizing, PFD development, HAZOP and risk analysis. Polymer science and surface-treatment technologies helped me understand the relationship between material selection and production performance. I also gained hands-on experience in unit operations and chemical analysis laboratories.</span></p>
+              <div class="sub"><span data-l="tr">PFD · HAZOP · RİSK ANALİZİ · MALZEME · LABORATUVAR</span><span data-l="en">PFD · HAZOP · RISK ANALYSIS · MATERIALS · LABORATORY</span></div>
+            </div>
+            <div class="rs-visual"><img src="https://images.pexels.com/photos/11288389/pexels-photo-11288389.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Industrial laboratory equipment" loading="lazy"><div class="rs-visual-caption"><span data-l="tr">PROCESS ENGINEERING & LABORATORY PRACTICE</span><span data-l="en">undefined</span></div></div>
           </div>
           <div class="rs" id="rs3">
-            <div class="tag">01 — <span data-l="tr">ASELSAN · 2025</span><span data-l="en">ASELSAN · 2025</span></div>
-            <h3><span data-l="tr">Üretimin içinden<br><span class="em">öğrenmek.</span></span><span data-l="en">Learning from<br><span class="em">the production floor.</span></span></h3>
-            <div class="sub"><span data-l="tr">KAPLAMA HATTI · KAPASİTE · KALİTE KONTROLÜ</span><span data-l="en">COATING LINE · CAPACITY · QUALITY CONTROL</span></div>
+            <div class="rs-copy">
+              <div class="tag"><span data-l="tr">01 — ASELSAN · 07–08/2025</span><span data-l="en">01 — ASELSAN · JUL–AUG 2025</span></div>
+              <h3><span data-l="tr">Üretim hattını<br><em>veriyle okumak.</em></span><span data-l="en">Understanding a production line<br><em>through data.</em></span></h3>
+              <p class="rs-body"><span data-l="tr">Üretim Mühendisliği stajımda üretim hattını analiz ederek darboğazları ve verimsizlikleri belirlemeye odaklandım. Veri analizine dayalı süreç iyileştirme planım, hat kapasitesinde yüzde 30’luk potansiyel artış ortaya koydu; bu oran gerçekleşmiş bir sonuç değil, önerilen iyileştirme planının hedefiydi. Ayrıca kaplama, korozyon koruması, malzeme seçimi ve kalite kontrol süreçlerini gözlemleyip mühendislik yazılımları ve istatistiksel yöntemlerle çalıştım.</span><span data-l="en">During my Production Engineering internship, I analysed a manufacturing line to identify bottlenecks and inefficiencies. My data-based improvement proposal indicated a potential 30% increase in line capacity—an improvement opportunity, not a realised result. I also gained practical exposure to coating, corrosion protection, material-selection standards and quality monitoring using engineering software and statistical methods.</span></p>
+              <div class="sub"><span data-l="tr">DARBOĞAZ ANALİZİ · KAPLAMA · KOROZYON · KALİTE</span><span data-l="en">BOTTLENECK ANALYSIS · COATING · CORROSION · QUALITY</span></div>
+            </div>
+            <div class="rs-visual"><img src="https://images.pexels.com/photos/36215204/pexels-photo-36215204.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Worker applying powder coating to metal pipes" loading="lazy"><div class="rs-visual-caption"><span data-l="tr">KAPLAMA SÜRECİ · TEMSİLİ GÖRSEL</span><span data-l="en">COATING PROCESS · REPRESENTATIVE IMAGE</span></div></div>
           </div>
           <div class="rs" id="rs4">
-            <div class="tag">02 — <span data-l="tr">MKE · 2026</span><span data-l="en">MKE · 2026</span></div>
-            <h3><span data-l="tr">Süreçleri sahada<br><span class="em">güvenli ve verimli kurgulamak.</span></span><span data-l="en">Designing processes to be<br><span class="em">safe and efficient.</span></span></h3>
-            <div class="sub"><span data-l="tr">DEVREYE ALMA · LAYOUT · FMEA · PROSES GÜVENLİĞİ</span><span data-l="en">COMMISSIONING · LAYOUT · FMEA · PROCESS SAFETY</span></div>
+            <div class="rs-copy">
+              <div class="tag"><span data-l="tr">02 — MKE · 03–07/2026</span><span data-l="en">02 — MKE · MAR–JUL 2026</span></div>
+              <h3><span data-l="tr">Sahada süreç,<br><em>güvenlik ve verimlilik.</em></span><span data-l="en">Process, safety and efficiency<br><em>in the field.</em></span></h3>
+              <p class="rs-body"><span data-l="tr">Makine ve Kimya Endüstrisi A.Ş.’de Devreye Alma ve Performans Müdürlüğü bünyesinde uzun dönem staj yaptım. İstatistiksel proses kontrolü ve yalın üretim temelleri üzerine araştırmalar yürüttüm; teknik ve üretim veri paketleri, saha ölçümleri, yerleşim planı çizimi ve optimizasyonu üzerinde çalıştım. KBRN ürünleri için FMEA çalışmasına ve üretim iş akışlarının çıkarılmasına katkı verdim.</span><span data-l="en">At Makine ve Kimya Endüstrisi A.Ş., I completed a long-term internship within the Commissioning and Performance Directorate. My work included research into statistical process control and lean manufacturing, technical and production data packages, field measurements, layout drawing and optimisation. I also contributed to FMEA work for CBRN products and the mapping of production workflows.</span></p>
+              <div class="sub"><span data-l="tr">SPC · YALIN ÜRETİM · FMEA · LAYOUT · İŞ AKIŞI</span><span data-l="en">SPC · LEAN MANUFACTURING · FMEA · LAYOUT · WORKFLOW</span></div>
+            </div>
+            <div class="rs-visual"><img src="https://images.pexels.com/photos/19895881/pexels-photo-19895881.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Factory worker inspecting machinery" loading="lazy"><div class="rs-visual-caption"><span data-l="tr">ÜRETİM SAHASI · TEMSİLİ GÖRSEL</span><span data-l="en">MANUFACTURING FLOOR · REPRESENTATIVE IMAGE</span></div></div>
           </div>
           <div class="rs" id="rs5">
-            <div class="tag">03 — <span data-l="tr">NUROL TEKNOLOJİ · 03—11/2026</span><span data-l="en">NUROL TECHNOLOGY · 03—11/2026</span></div>
-            <h3><span data-l="tr">Araştırma ve geliştirme<br><span class="em">farklı bir bakış açısı kazandırdı.</span></span><span data-l="en">Research and development<br><span class="em">broadened my perspective.</span></span></h3>
-            <div class="sub"><span data-l="tr">AR-GE · PROJE ASİSTANI · SERT ZIRH SİSTEMLERİ</span><span data-l="en">R&amp;D · PROJECT ASSISTANT · HARD ARMOUR SYSTEMS</span></div>
+            <div class="rs-copy">
+              <div class="tag"><span data-l="tr">MKE · STAJ PROJESİ</span><span data-l="en">MKE · INTERNSHIP PROJECT</span></div>
+              <h3><span data-l="tr">Bir montaj hattını<br><em>kurulmadan önce tasarlamak.</em></span><span data-l="en">Designing an assembly line<br><em>before implementation.</em></span></h3>
+              <p class="rs-body"><span data-l="tr">Staj projemde süreğen olmayan biçimde monte edilen bir ürünü gözlemleyerek zaman etüdü yaptım ve iş adımlarını tanımladım. Elde edilen verilerle takt süresi ve kapasite ihtiyacını değerlendirdim; hat dengeleme, ekipman ve alan gereksinimleri, yerleşim planı, üç boyutlu gösterim, proje çizelgesi ve risk analizi çıktıları hazırladım. Çalışma, gereksinimlerden karar destek yaklaşımına uzanan teorik bir devreye alma çalışmasıydı.</span><span data-l="en">For my internship project, I observed a product assembled intermittently, conducted a time study and defined the work steps. Using the results, I evaluated takt time and capacity requirements, then developed line balancing, equipment and space requirements, a layout, a 3D representation, a project schedule and a risk analysis. It was a theoretical commissioning study extending from requirements to decision support.</span></p>
+              <div class="sub"><span data-l="tr">ZAMAN ETÜDÜ · TAKT SÜRESİ · HAT DENGELEME · 3D LAYOUT · RİSK ANALİZİ</span><span data-l="en">TIME STUDY · TAKT TIME · LINE BALANCING · 3D LAYOUT · RISK ANALYSIS</span></div>
+            </div>
+            <div class="rs-visual"><img src="https://images.pexels.com/photos/19895882/pexels-photo-19895882.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Engineer working with CAD software" loading="lazy"><div class="rs-visual-caption"><span data-l="tr">TEKNİK TASARIM · TEMSİLİ GÖRSEL</span><span data-l="en">ENGINEERING DESIGN · REPRESENTATIVE IMAGE</span></div></div>
           </div>
           <div class="rs" id="rs6">
-            <div class="tag"><span data-l="tr">MERAK ALANLARIM</span><span data-l="en">WHAT SPARKS MY CURIOSITY</span></div>
-            <h3><span data-l="tr">Doğanın biyolojik çeşitliliği,<br><span class="em">bilimsel araştırmalar</span><br>ve teknolojiyle yeni şeyler üretmek.</span><span data-l="en">Biodiversity in nature,<br><span class="em">scientific exploration,</span><br>and creating with technology.</span></h3>
-            <div class="sub"><span data-l="tr">LEPIDOPTERA · MANTAR ARAŞTIRMALARI · DİJİTAL ARAÇLAR</span><span data-l="en">LEPIDOPTERA · FUNGI RESEARCH · DIGITAL TOOLS</span></div>
+            <div class="rs-copy">
+              <div class="tag"><span data-l="tr">03 — NUROL TEKNOLOJİ · 03–11/2026</span><span data-l="en">03 — NUROL TECHNOLOGY · MAR–NOV 2026</span></div>
+              <h3><span data-l="tr">Malzeme odağında<br><em>araştırma ve geliştirme.</em></span><span data-l="en">Research and development<br><em>with a materials focus.</em></span></h3>
+              <p class="rs-body"><span data-l="tr">Nurol Teknoloji’de Proje Çalışanı olarak sert zırh sistemleri üzerine araştırma çalışmalarında görev aldım. Bu deneyim, mühendislik yaklaşımımı üretim hattı ve proses konularının yanı sıra malzeme odaklı araştırmalara da taşıdı. Teknik konuları inceleme, bilgiyi düzenli biçimde değerlendirme ve bir araştırma başlığına sistematik yaklaşma deneyimi kazandım.</span><span data-l="en">At Nurol Teknoloji, I worked as a Project Employee on research related to hard armour systems. This experience extended my engineering perspective beyond production lines and process topics into materials-focused research. It strengthened my experience in reviewing technical subjects, evaluating information systematically and approaching a research topic in a structured way.</span></p>
+              <div class="sub"><span data-l="tr">PROJE ÇALIŞANI · SERT ZIRH SİSTEMLERİ · ARAŞTIRMA</span><span data-l="en">PROJECT EMPLOYEE · HARD ARMOUR SYSTEMS · RESEARCH</span></div>
+            </div>
+            <div class="rs-visual"><img src="https://images.pexels.com/photos/30779842/pexels-photo-30779842.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Industrial materials laboratory equipment" loading="lazy"><div class="rs-visual-caption"><span data-l="tr">MALZEME ARAŞTIRMASI · TEMSİLİ GÖRSEL</span><span data-l="en">MATERIALS RESEARCH · REPRESENTATIVE IMAGE</span></div></div>
           </div>
           <div class="rs" id="rs7">
-            <div class="tag"><span data-l="tr">BUNDAN SONRASI</span><span data-l="en">WHAT'S NEXT</span></div>
-            <h3><span data-l="tr">Öğrenmeye,<br><span class="em">araştırmaya ve üretmeye</span><br>devam.</span><span data-l="en">Always learning,<br><span class="em">exploring and building.</span></span></h3>
-            <div class="sub">canp06.github.io</div>
+            <div class="rs-copy">
+              <div class="tag"><span data-l="tr">SEÇİLİ PROJELER</span><span data-l="en">SELECTED PROJECTS</span></div>
+              <h3><span data-l="tr">Fikirden<br><em>mühendislik çözümüne.</em></span><span data-l="en">From an idea<br><em>to an engineering solution.</em></span></h3>
+              <p class="rs-body"><span data-l="tr"><b>Anti-korozyon katmanı:</b> Doğal atıklar ve geri dönüştürülmüş plastiklerden korozyon önleyici bir katman geliştirilmesine yönelik proje, Hacettepe Üniversitesi’ndeki Prof. Dr. Abdurrahman Tanyolaç Genç Mühendisler Yaratıcı Girişimcilik Projeleri Yarışması’nda mansiyon aldı. <b>PET üretim tesisi tasarımı:</b> Kapasite, maliyet ve çevresel analizleri; kütle–enerji denkliklerini, ekipman ve reaktör tasarımını, AutoCAD Plant 3D yerleşimini, P&amp;ID çizimini ve HAZOP/Fine-Kinney risk analizlerini bir araya getirdim.</span><span data-l="en"><b>Anti-corrosion layer:</b> A project exploring a corrosion-protective layer made from natural waste and recycled plastics received an honourable mention at Hacettepe University’s Prof. Dr. Abdurrahman Tanyolaç Young Engineers Creative Entrepreneurship Projects Competition. <b>PET plant design:</b> I worked across capacity, cost and environmental analysis, mass and energy balances, equipment and reactor design, an AutoCAD Plant 3D layout, P&amp;ID and HAZOP/Fine-Kinney risk analysis.</span></p>
+              <div class="sub"><span data-l="tr">MALZEME · PET TESİSİ · AUTOCAD PLANT 3D · P&amp;ID · HAZOP</span><span data-l="en">MATERIALS · PET PLANT · AUTOCAD PLANT 3D · P&amp;ID · HAZOP</span></div>
+            </div>
+            <div class="rs-visual"><img src="https://images.pexels.com/photos/8113502/pexels-photo-8113502.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Technician operating laboratory equipment" loading="lazy"><div class="rs-visual-caption"><span data-l="tr">LABORATUVAR VE TESİS TASARIMI · TEMSİLİ GÖRSEL</span><span data-l="en">LABORATORY & PLANT DESIGN · REPRESENTATIVE IMAGE</span></div></div>
+          </div>
+          <div class="rs" id="rs8">
+            <div class="rs-copy">
+              <div class="tag"><span data-l="tr">ARAÇLAR · YETKİNLİKLER · HEDEF</span><span data-l="en">TOOLS · CAPABILITIES · DIRECTION</span></div>
+              <h3><span data-l="tr">Analiz etmek,<br><em>tasarlamak, geliştirmek.</em></span><span data-l="en">Analyse,<br><em>design and improve.</em></span></h3>
+              <p class="rs-body"><span data-l="tr">Mühendislik çalışmalarımda Python, MATLAB ve Polymath ile hesaplama ve modelleme; AutoCAD ve AutoCAD Plant 3D ile teknik çizim ve tesis yerleşimi; Excel ve SPSS ile veri analizi araçlarından yararlanıyorum. HAZOP, FMEA, Fine-Kinney, istatistiksel proses kontrolü ve yalın üretim alanlarında bilgi sahibiyim. İngilizcede okuma, dinleme ve yazma seviyem C1; konuşma üretimim B2’dir.</span><span data-l="en">I use Python, MATLAB and Polymath for engineering calculations and modelling; AutoCAD and AutoCAD Plant 3D for technical drawing and plant layout; and Excel and SPSS for data analysis. My knowledge also includes HAZOP, FMEA, Fine-Kinney, statistical process control and lean manufacturing. My English level is C1 in reading, listening and writing, with B2 spoken production.</span></p>
+              <div class="sub"><span data-l="tr">PYTHON · MATLAB · POLYMATH · AUTOCAD · SPSS · İNGİLİZCE C1/B2</span><span data-l="en">PYTHON · MATLAB · POLYMATH · AUTOCAD · SPSS · ENGLISH C1/B2</span></div>
+            </div>
+            <div class="rs-visual"><img src="https://images.pexels.com/photos/19895882/pexels-photo-19895882.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Engineer working on a computer-aided design" loading="lazy"><div class="rs-visual-caption"><span data-l="tr">HESAPLAMALI MÜHENDİSLİK · TEMSİLİ GÖRSEL</span><span data-l="en">COMPUTATIONAL ENGINEERING · REPRESENTATIVE IMAGE</span></div></div>
           </div>
 
           <div class="reel-vig"></div>
@@ -640,12 +725,13 @@
           <div class="reel-bar">
             <button class="reel-btn" id="ppBtn" onclick="reelToggle(event)">II</button>
             <div class="reel-prog"><span id="reelProg"></span></div>
-            <div class="reel-time" id="reelTime">00:00 / 00:43</div>
+            <div class="reel-time" id="reelTime">00:00 / 01:15</div>
             <button class="reel-btn" id="muteBtn" onclick="reelMute(event)"><span data-l="tr">SES: AÇIK</span><span data-l="en">SOUND: ON</span></button>
           </div>
         </div>
       </div>
       <p class="reel-credit"><span data-l="tr">Müzik:</span><span data-l="en">Music:</span> <a href="https://www.scottbuckley.com.au/library/the-climb/" target="_blank" rel="noopener noreferrer">“The Climb” by Scott Buckley</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
+      <p class="reel-photo-note"><span data-l="tr">Not: Filmde kullanılan fabrika, laboratuvar ve kampüs fotoğrafları temsili stok görsellerdir; ilgili şirketlerin gerçek tesis fotoğrafları değildir.</span><span data-l="en">Note: Factory, laboratory and campus photographs are representative stock images, not photographs of the actual employers’ facilities.</span></p>
     </div>
   </section>
 </div>
@@ -1450,7 +1536,7 @@
   })();
 
   /* ================= TANITIM REEL ENGINE ================= */
-  var REEL_SCENES = [4.5,5.2,5.8,5.6,5.6,6,5.8,4.5];
+  var REEL_SCENES = [6,8,8,9,9,9,7,10,9];
   var REEL_TOTAL = REEL_SCENES.reduce(function(a,b){return a+b;},0);
   var reelEl = document.getElementById('reel');
   var reelFx = document.getElementById('reelfx');
